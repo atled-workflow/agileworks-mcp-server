@@ -43,9 +43,18 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 const fs = __importStar(require("fs"));
 const yaml_1 = require("yaml");
-const allowed_operations_1 = require("./allowed-operations");
-const SERVER_TS = 'src/generated/admin/server.ts';
-const OUTPUT_TS = 'src/generated/admin/register-tools.ts';
+const admin_allowed_operations_1 = require("../tool-definitions/admin-allowed-operations");
+const build_target_1 = require("./build-target");
+// TODO: user の実装後は Partial を外し、種類の追加漏れをコンパイルエラーで検出できるようにする
+const TARGETS = {
+    admin: {
+        serverTs: 'src/generated/admin/server.ts',
+        outputTs: 'src/generated/admin/register-tools.ts',
+        operations: admin_allowed_operations_1.ALLOWED_OPERATIONS,
+    },
+    // TODO: user（管理者権限不要MCPサーバ）は本実装フェーズで追加する
+};
+const { serverTs: SERVER_TS, outputTs: OUTPUT_TS, operations: OPERATIONS, } = (0, build_target_1.selectBuildTarget)('generate-register-tools', TARGETS, process.argv[2]);
 const OPENAPI_YAML = 'openapi.yaml';
 // ツール説明文の上限（Claude カスタムコネクタ経由の ToolSearch 検索性を上げるための
 // summary + description 合成後、極端に長くなるケースを避けるための安全弁）
@@ -94,14 +103,14 @@ const operationDescriptions = loadOperationDescriptions();
 // の名前を openapi.yaml の operationId に指定しても反映されない。そのため、
 // generate-register-tools.ts の後処理でツール名（server.tool() の第1引数）を
 // 直接上書きする。一覧は allowed-operations.ts で一括管理する。
-const TOOL_NAME_OVERRIDES = new Map(allowed_operations_1.ALLOWED_OPERATIONS.map(({ operationId, toolName }) => [operationId, toolName]));
+const TOOL_NAME_OVERRIDES = new Map(OPERATIONS.map(({ operationId, toolName }) => [operationId, toolName]));
 // ─── readOnlyHint/destructiveHint/idempotentHint から ToolAnnotations を合成 ──
 //
 // server.tool() は `tool(name, description, paramsSchema, annotations, cb)` という
 // オーバーロードを持つため、paramsSchema オブジェクトとハンドラー引数の間に
 // annotations オブジェクトを挿入する。値は allowed-operations.ts の
 // AllowedOperation で一括管理する（付与方針はそちらのコメントを参照）。
-const ANNOTATIONS_BY_OPERATION = new Map(allowed_operations_1.ALLOWED_OPERATIONS.map((op) => [op.operationId, op]));
+const ANNOTATIONS_BY_OPERATION = new Map(OPERATIONS.map((op) => [op.operationId, op]));
 function formatAnnotations(op, indent) {
     const innerIndent = `${indent}  `;
     const fields = [`readOnlyHint: ${op.readOnlyHint}`];

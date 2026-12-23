@@ -9,9 +9,12 @@ const node_http_1 = __importDefault(require("node:http"));
 const node_net_1 = __importDefault(require("node:net"));
 const node_path_1 = __importDefault(require("node:path"));
 const node_test_1 = require("node:test");
-const package_json_1 = require("../../../package.json");
+const package_json_1 = require("../../../../package.json");
 // ─────────────────────────────────────────────────────────────
 // GET /health のテスト
+//
+// /health の実装は routes/route.ts（createMcpRouter）にある。IS_CLOUD は route.ts の
+// import 時に読まれるため、環境変数を変えた admin/server-http.ts を子プロセスで起動して検証する。
 //
 // server-http.ts は import した時点で app.listen() が実行される構成のため、
 // 子プロセスとして起動し、実際の HTTP リクエストで挙動を検証する。
@@ -23,7 +26,7 @@ const package_json_1 = require("../../../package.json");
 //   - IS_CLOUD=true（クラウド版） + DynamoDB 疎通可: 200 OK
 //   - IS_CLOUD=true（クラウド版） + DynamoDB 疎通不可: 503 + status NG
 // ─────────────────────────────────────────────────────────────
-const APP_ROOT = node_path_1.default.resolve(__dirname, '..', '..', '..');
+const APP_ROOT = node_path_1.default.resolve(__dirname, '..', '..', '..', '..');
 const SERVER_ENTRY = node_path_1.default.join(APP_ROOT, 'src', 'custom', 'admin', 'server-http.ts');
 function getFreePort() {
     return new Promise((resolve, reject) => {

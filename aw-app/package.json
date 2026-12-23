@@ -1,9 +1,9 @@
 {
     "name": "orval-agileworks-mcp",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "main": "index.js",
     "engines": {
-        "node": ">=24.22.3 <25.0.0"
+        "node": ">=24.24.0 <25.0.0"
     },
     "scripts": {
         "start:admin": "node ./dist/custom/admin/server.js",
@@ -11,31 +11,34 @@
         "inspect:admin": "npx @modelcontextprotocol/inspector node ./dist/custom/admin/server.js",
         "dev:admin": "tsx ./src/custom/admin/server.ts",
         "dev:admin-http": "tsx ./src/custom/admin/server-http.ts",
-        "build": "orval && tsx src/custom/scripts/generate-register-tools.ts && tsx src/custom/scripts/fix-handlers-imports.ts",
+        "build:admin": "orval --project agileworksmcpAdmin && orval --project httpClient && tsx src/custom/scripts/generate-register-tools.ts admin && tsx src/custom/scripts/fix-handlers-imports.ts admin",
+        "build:user": "orval --project agileworksmcpUser && tsx src/custom/scripts/generate-register-tools.ts user && tsx src/custom/scripts/fix-handlers-imports.ts user",
+        "build": "npm run build:admin && npm run build:user",
         "tsdown:build": "tsdown",
-        "test": "tsx --test src/custom/__tests__/**/*.test.ts"
+        "test": "tsx --test src/custom/__tests__/**/*.test.ts",
+        "compile": "tsc --skipLibCheck"
     },
     "keywords": [],
     "author": "",
     "license": "ISC",
     "description": "",
     "devDependencies": {
-        "@modelcontextprotocol/inspector": "0.19.0",
-        "@types/express": "4.17.25",
-        "@types/node": "24.10.9",
+        "@modelcontextprotocol/inspector": "2.16.0",
+        "@types/express": "5.0.6",
+        "@types/node": "24.19.3",
         "orval": "7.21.0",
         "tsdown": "0.11.13",
-        "tsx": "4.19.4",
+        "tsx": "4.23.15",
         "typescript": "5.8.3",
-        "yaml": "2.8.4"
+        "yaml": "2.9.1"
     },
     "dependencies": {
-        "@aws-sdk/client-dynamodb": "3.1080.0",
-        "@aws-sdk/lib-dynamodb": "3.1080.0",
+        "@aws-sdk/client-dynamodb": "3.1184.0",
+        "@aws-sdk/lib-dynamodb": "3.1184.0",
         "@modelcontextprotocol/sdk": "1.32.2",
-        "dotenv": "17.2.1",
-        "express": "4.22.3",
+        "dotenv": "18.0.10",
+        "express": "5.3.0",
         "http-status-codes": "2.3.0",
-        "zod": "3.25.67"
+        "zod": "4.6.7"
     }
 }

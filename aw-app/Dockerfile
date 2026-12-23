@@ -1,7 +1,7 @@
 # ARGをFROMより前に宣言することでFROM命令内で使用可能になる
 ARG IS_CLOUD=false
 
-FROM node:24.22.3 AS base
+FROM node:24.24.0 AS base
 
 ARG BUILD_DATE
 ARG VERSION

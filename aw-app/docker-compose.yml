@@ -4,10 +4,10 @@ services:
       context: .
       args:
         BUILD_DATE: ${BUILD_DATE:-unknown}
-        VERSION: R1.0.0
+        VERSION: R1.1.0
         MCP_PORT: ${MCP_PORT:-8002}
         IS_CLOUD: ${IS_CLOUD:-false}
-    image: agileworks-mcp:R1.0.0
+    image: agileworks-mcp:R1.1.0
     container_name: agileworks_mcp
     # MCP_SERVER_BASE_URL などの設定をコンテナに渡す。.env.example をコピーして .env を作成すること
     env_file:

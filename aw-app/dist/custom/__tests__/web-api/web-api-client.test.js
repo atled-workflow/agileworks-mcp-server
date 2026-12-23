@@ -5,7 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const strict_1 = __importDefault(require("node:assert/strict"));
 const node_test_1 = require("node:test");
-const web_api_client_1 = require("../web-api/web-api-client");
+const web_api_client_1 = require("../../web-api/web-api-client");
 const API_KEY_URL = 'https://example.com/key';
 const USAGE_PLAN_URL = 'https://example.org';
 (0, node_test_1.describe)('WebApiClient', () => {

@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.fetchApiGatewayApiKey = fetchApiGatewayApiKey;
 const log_utils_1 = require("../log/log-utils");
+const http_utils_1 = require("../utils/http-utils");
 /**
  * API GatewayのAPIキーを取得する.
  *
@@ -17,10 +18,10 @@ async function fetchApiGatewayApiKey(licenseNo) {
     let response;
     let rawBody;
     try {
-        response = await fetch(trimTrailingSlash(apiKeyUrl), {
+        response = await fetch((0, http_utils_1.trimTrailingSlash)(apiKeyUrl), {
             method: 'GET',
             headers: {
-                'license-no': licenseNo
+                [http_utils_1.LICENSE_NO_HEADER]: licenseNo
             }
         });
         rawBody = await response.text();
@@ -47,7 +48,4 @@ async function fetchApiGatewayApiKey(licenseNo) {
         (0, log_utils_1.logApiKeyStatusError)(licenseNo, response.status, message);
         throw new Error(message);
     }
-}
-function trimTrailingSlash(url) {
-    return url.endsWith('/') ? url.slice(0, -1) : url;
 }

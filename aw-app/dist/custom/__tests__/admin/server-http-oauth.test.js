@@ -12,6 +12,10 @@ const node_test_1 = require("node:test");
 // ─────────────────────────────────────────────────────────────
 // server-http.ts の OAuth 周りの実装のテスト
 //
+// OAuth 周りの実装は routes/route.ts（createMcpRouter）にあり、admin/server-http.ts は
+// 管理者権限ありのツール（generated/admin）を渡して Router を公開する。ここでは
+// admin/server-http.ts を起動した状態で検証する（Router 単体の検証は routes/route.test.ts）。
+//
 // server-http.ts は import した時点で app.listen() が実行される構成のため、
 // 子プロセスとして起動し、実際の HTTP リクエストで挙動を検証する。
 // AgileWorks 本体はテスト内のモック HTTP サーバー（upstream）で代替し、
@@ -24,7 +28,7 @@ const node_test_1 = require("node:test");
 //   - GET /.well-known/oauth-protected-resource（仲介 issuer の構築）
 //   - GET /.well-known/oauth-authorization-server/as/:b64SystemUrl
 // ─────────────────────────────────────────────────────────────
-const APP_ROOT = node_path_1.default.resolve(__dirname, '..', '..', '..');
+const APP_ROOT = node_path_1.default.resolve(__dirname, '..', '..', '..', '..');
 const SERVER_ENTRY = node_path_1.default.join(APP_ROOT, 'src', 'custom', 'admin', 'server-http.ts');
 const b64url = (value) => Buffer.from(value).toString('base64url');
 let upstream;

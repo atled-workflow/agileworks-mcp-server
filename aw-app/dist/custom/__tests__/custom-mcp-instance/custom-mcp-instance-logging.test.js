@@ -5,7 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const strict_1 = __importDefault(require("node:assert/strict"));
 const node_test_1 = require("node:test");
-const custom_mcp_instance_1 = require("../custom-mcp-instance");
+const custom_mcp_instance_1 = require("../../custom-mcp-instance");
 // ─────────────────────────────────────────────────────────────
 // customFetchInstance に追加した logApiError の
 // 呼び出しを検証する（実際の AgileWorks Web API 呼び出し失敗時のログ）

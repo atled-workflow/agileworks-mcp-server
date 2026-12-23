@@ -5,7 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const strict_1 = __importDefault(require("node:assert/strict"));
 const node_test_1 = require("node:test");
-const api_key_1 = require("../web-api/api-key");
+const api_key_1 = require("../../web-api/api-key");
 (0, node_test_1.describe)('fetchApiGatewayApiKey', () => {
     const originalUrl = process.env.INTERNAL_OPS_API_KEY_URL;
     (0, node_test_1.beforeEach)(() => {

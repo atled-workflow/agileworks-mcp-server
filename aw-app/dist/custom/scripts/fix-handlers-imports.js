@@ -48,7 +48,13 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 const fs = __importStar(require("fs"));
 const path = __importStar(require("path"));
-const HANDLERS_TS = 'src/generated/admin/handlers.ts';
+const build_target_1 = require("./build-target");
+// サーバー種別ごとの orval 生成 handlers.ts（orval.config.ts の output.target と合わせる）
+// TODO: user の実装後は Partial を外し、種類の追加漏れをコンパイルエラーで検出できるようにする
+const HANDLERS_TS_BY_TARGET = {
+    admin: 'src/generated/admin/handlers.ts',
+};
+const HANDLERS_TS = (0, build_target_1.selectBuildTarget)('fix-handlers-imports', HANDLERS_TS_BY_TARGET, process.argv[2]);
 const SCHEMAS_DIR = 'src/generated/http-schemas';
 const SCHEMAS_INDEX = path.join(SCHEMAS_DIR, 'index.ts');
 // ─── http-schemas がエクスポートする型名を収集 ────────────────────────────────

@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.WebApiClient = void 0;
 const package_json_1 = require("../../../package.json");
 const api_key_1 = require("./api-key");
+const http_utils_1 = require("../utils/http-utils");
 /**
  * クラウド版のリクエストの組み立て方式.
  *
@@ -21,11 +22,11 @@ class CloudRequestBuilder {
         if (!usagePlanApiUrl) {
             throw new Error('Environment variable AW_USAGE_PLAN_API_REQUEST_URL is not set.');
         }
-        return `${trimTrailingSlash(usagePlanApiUrl)}${toAbsolutePath(url)}`;
+        return `${(0, http_utils_1.trimTrailingSlash)(usagePlanApiUrl)}${toAbsolutePath(url)}`;
     }
     async buildHeaders(accessToken, options) {
         const headers = createBaseHeaders(accessToken, options);
-        headers['license-no'] = this.licenseNo;
+        headers[http_utils_1.LICENSE_NO_HEADER] = this.licenseNo;
         headers['x-api-key'] = await (0, api_key_1.fetchApiGatewayApiKey)(this.licenseNo);
         return headers;
     }
@@ -44,7 +45,7 @@ class OnPremiseRequestBuilder {
     }
     buildUrl(config) {
         const url = requestUrlOf(config);
-        return `${trimTrailingSlash(this.systemUrl)}${toAbsolutePath(url)}`;
+        return `${(0, http_utils_1.trimTrailingSlash)(this.systemUrl)}${toAbsolutePath(url)}`;
     }
     async buildHeaders(accessToken, options) {
         return createBaseHeaders(accessToken, options);
@@ -55,9 +56,6 @@ function requestUrlOf(config) {
 }
 function toAbsolutePath(url) {
     return url.startsWith('/') ? url : `/${url}`;
-}
-function trimTrailingSlash(url) {
-    return url.endsWith('/') ? url.slice(0, -1) : url;
 }
 function createBaseHeaders(accessToken, options) {
     const baseHeaders = options?.headers || {};

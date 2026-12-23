@@ -5,7 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const strict_1 = __importDefault(require("node:assert/strict"));
 const node_test_1 = require("node:test");
-const log_utils_1 = require("../log/log-utils");
+const log_utils_1 = require("../../log/log-utils");
 (0, node_test_1.describe)('getLogIsoTimestamp', () => {
     (0, node_test_1.it)('YYYY-MM-DDTHH:mm:ss.SSS±HH:mm（またはZ）形式の文字列を返す', () => {
         const timestamp = (0, log_utils_1.getLogIsoTimestamp)();

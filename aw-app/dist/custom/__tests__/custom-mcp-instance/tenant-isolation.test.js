@@ -5,7 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const strict_1 = __importDefault(require("node:assert/strict"));
 const node_test_1 = require("node:test");
-const custom_mcp_instance_js_1 = require("../custom-mcp-instance.js");
+const custom_mcp_instance_js_1 = require("../../custom-mcp-instance.js");
 async function handleRequestFixed(tenantId, accessToken) {
     return custom_mcp_instance_js_1.tenantContext.run({ systemUrl: `https://${tenantId}.example.com`, accessToken, useOAuth: false }, async () => {
         await new Promise((r) => setTimeout(r, 50));
